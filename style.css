@@ -1,0 +1,53 @@
+:root{--bg:#050b14;--cyan:#38e1ff;--panel:#0b1a2b;--text:#d8f6ff;--muted:#6f8fa3;--danger:#ff5c7a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#0c2238,var(--bg) 60%);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 16px) 16px 32px}
+.screen{display:none}
+.screen.active{display:block}
+h1,h2,h3{font-weight:600;margin:.4em 0}
+h1{text-align:center;color:var(--cyan);letter-spacing:.05em}
+h3{color:var(--cyan);font-size:.95rem;margin-top:18px;text-transform:uppercase;letter-spacing:.08em}
+
+/* Ολόγραμμα */
+.hologram{position:relative;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.holo-figure{position:relative;width:140px;height:260px;overflow:hidden;animation:float 4s ease-in-out infinite}
+.holo-figure::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 4px);pointer-events:none}
+.figure{width:100%;height:100%;fill:rgba(56,225,255,.25);stroke:var(--cyan);stroke-width:1.2;filter:drop-shadow(0 0 8px var(--cyan));animation:flicker 3s infinite}
+.scanline{position:absolute;left:0;right:0;height:8px;background:linear-gradient(transparent,rgba(56,225,255,.85),transparent);animation:scan 2.5s linear infinite;pointer-events:none}
+.holo-base{width:160px;height:14px;border-radius:50%;background:radial-gradient(var(--cyan),transparent 70%);opacity:.6;margin-top:6px;filter:blur(2px)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes flicker{0%,100%{opacity:1}45%{opacity:.85}50%{opacity:.6}55%{opacity:1}}
+@keyframes scan{from{top:-8px}to{top:100%}}
+
+/* Κάρτες λιστών */
+.cards{list-style:none;padding:0;margin:0 0 16px}
+.card{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid rgba(56,225,255,.2);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.card:active{transform:scale(.98)}
+.card strong{display:block;font-size:1.05rem}
+.card small{color:var(--muted)}
+.arrow{font-size:1.6rem;color:var(--cyan)}
+.empty{color:var(--muted);text-align:center;padding:12px}
+
+/* Κουμπιά & φόρμες */
+button{font:inherit;cursor:pointer;border-radius:12px;border:none;padding:12px 16px}
+.primary{width:100%;background:var(--cyan);color:#001a24;font-weight:700}
+.ghost{background:transparent;color:var(--cyan);padding:8px}
+.danger{color:var(--danger)}
+input{width:100%;background:var(--panel);color:var(--text);border:1px solid rgba(56,225,255,.25);border-radius:12px;padding:12px;margin-bottom:8px;font:inherit}
+input:focus{outline:none;border-color:var(--cyan)}
+.add-form{background:var(--panel);border-radius:16px;padding:12px;margin-bottom:14px}
+.add-form button{margin-top:4px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.bar h2{flex:1;text-align:center;color:var(--cyan);font-size:1.15rem;margin:0}
+
+.totals{color:var(--muted);font-size:.9rem;margin-bottom:6px;text-align:center}
+.totals strong{color:var(--text)}
+
+/* Στοιχεία λίστας */
+.items{list-style:none;padding:0;margin:0}
+.items li{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.items label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
+.items input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--cyan)}
+.items .price{color:var(--cyan);font-weight:600;white-space:nowrap}
+.items .del{background:transparent;color:var(--muted);padding:2px 6px;font-size:1.2rem}
+.items li.bought span:first-of-type,.items li.bought .price{opacity:.45;text-decoration:line-through}

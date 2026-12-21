@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Λίστες Αγορών</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="home" class="screen active">
+    <header><h1>Οι λίστες μου</h1></header>
+
+    <section class="hologram" aria-hidden="true">
+      <div class="holo-figure">
+        <svg viewBox="0 0 120 240" class="figure">
+          <circle cx="60" cy="28" r="20"/>
+          <path d="M60 54 C34 54 28 66 28 92 L28 140 L40 140 L42 214 L54 214 L56 150 L64 150 L66 214 L78 214 L80 140 L92 140 L92 92 C92 66 86 54 60 54 Z"/>
+        </svg>
+        <div class="scanline"></div>
+      </div>
+      <div class="holo-base"></div>
+    </section>
+
+    <ul id="list-cards" class="cards"></ul>
+    <button id="new-list" class="primary">+ Νέα λίστα</button>
+  </main>
+
+  <main id="detail" class="screen">
+    <header class="bar">
+      <button id="back" class="ghost">← Πίσω</button>
+      <h2 id="detail-title"></h2>
+      <button id="delete-list" class="ghost danger">Διαγραφή</button>
+    </header>
+
+    <form id="add-form" class="add-form">
+      <input id="item-name" placeholder="Προϊόν (π.χ. iPhone 15)" required>
+      <input id="item-sub" placeholder="Υποκατηγορία (π.χ. Κινητά)" required>
+      <input id="item-price" type="text" inputmode="decimal" placeholder="Τιμή € (π.χ. 899,90)" required>
+      <button class="primary">Προσθήκη</button>
+    </form>
+
+    <div class="totals">
+      Σύνολο: <strong id="total">0,00 €</strong>
+      · Αγοράστηκαν: <strong id="bought-total">0,00 €</strong>
+    </div>
+
+    <div id="groups"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
