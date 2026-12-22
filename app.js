@@ -53,24 +53,19 @@ function renderDetail() {
 
   $("detail-title").textContent = list.name;
 
-  const groups = {};
-  list.items.forEach(i => {
-    (groups[i.sub] = groups[i.sub] || []).push(i);
-  });
-
-  $("groups").innerHTML = Object.keys(groups).map(sub => `
-    <h3>${esc(sub)}</h3>
-    <ul class="items">
-      ${groups[sub].map(i => `
-        <li class="${i.bought ? "bought" : ""}">
-          <label>
-            <input type="checkbox" data-item="${i.id}" ${i.bought ? "checked" : ""}>
-            <span>${esc(i.name)}</span>
-          </label>
-          <span class="price">${eur(i.price)}</span>
-          <button class="del" data-del="${i.id}" aria-label="Διαγραφή">×</button>
-        </li>`).join("")}
-    </ul>`).join("") || `<p class="empty">Πρόσθεσε το πρώτο προϊόν από πάνω.</p>`;
+  $("groups").innerHTML = list.items.length
+    ? `<ul class="items">
+        ${list.items.map(i => `
+          <li class="${i.bought ? "bought" : ""}">
+            <label>
+              <input type="checkbox" data-item="${i.id}" ${i.bought ? "checked" : ""}>
+              <span>${esc(i.name)}</span>
+            </label>
+            <span class="price">${eur(i.price)}</span>
+            <button class="del" data-del="${i.id}" aria-label="Διαγραφή">×</button>
+          </li>`).join("")}
+      </ul>`
+    : `<p class="empty">Πρόσθεσε το πρώτο προϊόν από πάνω.</p>`;
 
   const total = list.items.reduce((s, i) => s + i.price, 0);
   const bought = list.items.filter(i => i.bought).reduce((s, i) => s + i.price, 0);
@@ -121,7 +116,6 @@ $("add-form").addEventListener("submit", e => {
   list.items.push({
     id: uid(),
     name: $("item-name").value.trim(),
-    sub: $("item-sub").value.trim(),
     price,
     bought: false
   });
